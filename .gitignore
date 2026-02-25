@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+webview-ui/node_modules/
+
+# Build output
+dist/
+webview-ui/dist/
+*.vsix
+
+# Source maps
+*.map
+
+# IDE / Editor
+.vscode-test/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Agent / AI files
+.gemini/
+.agent/

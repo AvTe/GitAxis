@@ -1,0 +1,164 @@
+{
+  "name": "gitaxis",
+  "displayName": "GitAxis",
+  "description": "An advanced Git & GitHub control center with AI-powered commit intelligence, built directly into your editor.",
+  "version": "0.1.0",
+  "publisher": "gitaxis",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "github",
+    "ai",
+    "commit",
+    "pull-request",
+    "branch",
+    "version-control"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "assets/icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitaxis-sidebar",
+          "title": "GitAxis",
+          "icon": "assets/gitaxis-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitaxis-sidebar": [
+        {
+          "type": "webview",
+          "id": "gitaxis.sidebarView",
+          "name": "GitAxis"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitaxis.openDashboard",
+        "title": "GitAxis: Open Dashboard"
+      },
+      {
+        "command": "gitaxis.login",
+        "title": "GitAxis: Login with GitHub"
+      },
+      {
+        "command": "gitaxis.logout",
+        "title": "GitAxis: Logout"
+      },
+      {
+        "command": "gitaxis.refreshRepos",
+        "title": "GitAxis: Refresh Repositories"
+      },
+      {
+        "command": "gitaxis.aiCommit",
+        "title": "GitAxis: AI Commit Suggestion"
+      },
+      {
+        "command": "gitaxis.smartPush",
+        "title": "GitAxis: Smart Push"
+      },
+      {
+        "command": "gitaxis.createPR",
+        "title": "GitAxis: Create Pull Request"
+      },
+      {
+        "command": "gitaxis.viewBranches",
+        "title": "GitAxis: View Branches"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gitaxis.openDashboard",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      },
+      {
+        "command": "gitaxis.aiCommit",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c"
+      },
+      {
+        "command": "gitaxis.smartPush",
+        "key": "ctrl+shift+p",
+        "mac": "cmd+shift+p"
+      }
+    ],
+    "configuration": {
+      "title": "GitAxis",
+      "properties": {
+        "gitaxis.ai.provider": {
+          "type": "string",
+          "default": "openai",
+          "enum": ["openai", "local"],
+          "description": "AI provider for commit intelligence"
+        },
+        "gitaxis.ai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API key for AI provider (stored securely)"
+        },
+        "gitaxis.ai.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "AI model to use for commit suggestions"
+        },
+        "gitaxis.commitReminder.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable smart commit reminders"
+        },
+        "gitaxis.commitReminder.intervalMinutes": {
+          "type": "number",
+          "default": 120,
+          "description": "Minutes of inactivity before commit reminder"
+        },
+        "gitaxis.security.warnSensitiveFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn before staging sensitive files (.env, secrets, etc.)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "npm run build:extension && npm run build:webview",
+    "build:extension": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "build:webview": "cd webview-ui && npm run build",
+    "watch": "concurrently \"npm run watch:extension\" \"npm run watch:webview\"",
+    "watch:extension": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "watch:webview": "cd webview-ui && npm run dev",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "install:all": "npm install && cd webview-ui && npm install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "concurrently": "^8.2.2",
+    "esbuild": "^0.19.8",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "simple-git": "^3.22.0",
+    "@octokit/rest": "^20.0.2",
+    "@octokit/graphql": "^7.0.2",
+    "openai": "^4.24.0"
+  }
+}
